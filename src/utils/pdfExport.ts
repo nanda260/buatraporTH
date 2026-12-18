@@ -1,4 +1,4 @@
-import { toJpeg } from 'html-to-image';
+import html2canvas from 'html2canvas';
 import { jsPDF } from 'jspdf';
 import type { SchoolSettings, StudentDraft } from '../types/rapor';
 import { buildFileName } from './docxExport';
@@ -13,7 +13,6 @@ export async function exportRaporPdf(
     throw new Error('Halaman pratinjau rapor tidak ditemukan.');
   }
 
-  // Wait for web fonts to settle before rendering
   if (document.fonts && document.fonts.ready) {
     await document.fonts.ready;
   }
@@ -28,8 +27,9 @@ export async function exportRaporPdf(
   const pageWidthMm = 210;
   const pageHeightMm = 297;
 
-  // Render offscreen clones at unscaled 100% A4 width via browser-native SVG foreignObject
-  // (avoids html2canvas text-baseline downward shift bug completely)
+  // Render offscreen clones at unscaled 100% A4 width.
+  // Using html2canvas on our div-based layout avoids SVG foreignObject font/justify clipping bugs
+  // on mobile browsers while keeping exact DOM line-wrap metrics.
   const sandbox = document.createElement('div');
   sandbox.style.position = 'fixed';
   sandbox.style.left = '-10000px';
@@ -45,25 +45,51 @@ export async function exportRaporPdf(
       const clone = sheets[i].cloneNode(true) as HTMLElement;
       clone.style.margin = '0';
       clone.style.boxShadow = 'none';
+      clone.style.minHeight = '297mm';
+      clone.style.height = 'auto';
       sandbox.innerHTML = '';
       sandbox.appendChild(clone);
 
-      // Wait one animation frame for cloned images & layout to paint
+      // Ensure all images inside clone are decoded before capture
+      const imgs = Array.from(clone.querySelectorAll('img'));
+      await Promise.all(
+        imgs.map((img) =>
+          img.complete
+            ? Promise.resolve()
+            : new Promise<void>((res) => {
+                img.onload = () => res();
+                img.onerror = () => res();
+              })
+        )
+      );
+
       await new Promise((r) => requestAnimationFrame(() => r(undefined)));
 
-      const imgData = await toJpeg(clone, {
-        pixelRatio: 2.5,
-        quality: 0.95,
+      const canvas = await html2canvas(clone, {
+        scale: 2.2,
+        useCORS: true,
         backgroundColor: '#ffffff',
-        cacheBust: false,
+        logging: false,
       });
 
+      const imgData = canvas.toDataURL('image/jpeg', 0.94);
       const imgProps = pdf.getImageProperties(imgData);
-      const renderedHeightMm = (imgProps.height * pageWidthMm) / imgProps.width;
+      const rawHeightMm = (imgProps.height * pageWidthMm) / imgProps.width;
+
+      // If a page with very long narrative slightly exceeds 297mm, scale it down proportionally
+      // to fit inside A4 so the bottom never gets cropped.
+      let drawW = pageWidthMm;
+      let drawH = rawHeightMm;
+      let offsetX = 0;
+      if (rawHeightMm > pageHeightMm) {
+        const shrink = pageHeightMm / rawHeightMm;
+        drawW = pageWidthMm * shrink;
+        drawH = pageHeightMm;
+        offsetX = (pageWidthMm - drawW) / 2;
+      }
 
       if (i > 0) pdf.addPage();
-      const fitHeight = Math.min(renderedHeightMm, pageHeightMm);
-      pdf.addImage(imgData, 'JPEG', 0, 0, pageWidthMm, fitHeight, undefined, 'FAST');
+      pdf.addImage(imgData, 'JPEG', offsetX, 0, drawW, drawH, undefined, 'FAST');
     }
 
     pdf.save(buildFileName(settings, draft, 'pdf'));

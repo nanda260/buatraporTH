@@ -371,15 +371,14 @@ function SectionBanner({
         backgroundColor: bg,
         color,
         borderBottom: `1px solid ${BORDER_COLOR}`,
-        minHeight: '14.5mm',
-        padding: '8px 56px',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'center',
+        height: '13mm',
+        lineHeight: '13mm',
+        padding: '0 44px',
         textAlign: 'center',
         fontWeight: 700,
         fontSize: '12pt',
-        lineHeight: 1.2,
+        whiteSpace: 'nowrap',
+        overflow: 'hidden',
       }}
     >
       {iconPath && (
@@ -388,11 +387,11 @@ function SectionBanner({
           alt=""
           style={{
             position: 'absolute',
-            left: '12px',
+            left: '10px',
             top: '50%',
             transform: 'translateY(-50%)',
-            width: '40px',
-            height: '40px',
+            width: '36px',
+            height: '36px',
             objectFit: 'contain',
           }}
         />
@@ -416,7 +415,7 @@ function AspectPreviewBlock({
       style={{
         border: `1px solid ${BORDER_COLOR}`,
         backgroundColor: 'rgba(255,255,255,0.94)',
-        fontSize: '10.5pt',
+        fontSize: '10pt',
       }}
     >
       <SectionBanner
@@ -427,11 +426,12 @@ function AspectPreviewBlock({
       />
       <div
         style={{
-          padding: '9px 14px 13px 14px',
+          padding: '8px 14px 12px 14px',
           textAlign: 'justify',
-          textIndent: narasi ? '10mm' : undefined,
-          lineHeight: 1.48,
+          textIndent: narasi ? '9mm' : undefined,
+          lineHeight: 1.42,
           whiteSpace: 'pre-line',
+          wordBreak: 'break-word',
           borderBottom: fotos.length > 0 ? `1px solid ${BORDER_COLOR}` : 'none',
         }}
       >
@@ -442,7 +442,7 @@ function AspectPreviewBlock({
         )}
       </div>
       {fotos.length > 0 && (
-        <div style={{ padding: '10px 12px 12px 12px', backgroundColor: '#FFFFFF' }}>
+        <div style={{ padding: '8px 10px 10px 10px', backgroundColor: '#FFFFFF' }}>
           <PhotoGridPreview fotos={fotos} />
         </div>
       )}
@@ -451,40 +451,42 @@ function AspectPreviewBlock({
 }
 
 function PhotoGridPreview({ fotos }: { fotos: PhotoItem[] }) {
-  const imgStyle = {
+  const frameStyle = {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#FFFFFF',
+  };
+  const baseImgStyle = {
     border: '1px solid #CBD5E1',
-    objectFit: 'cover' as const,
+    objectFit: 'contain' as const,
     display: 'block',
+    maxWidth: '100%',
+    width: 'auto',
   };
 
   if (fotos.length === 1) {
     return (
-      <div style={{ display: 'flex', justifyContent: 'center' }}>
+      <div style={frameStyle}>
         <img
           src={fotos[0].dataUrl}
           alt="Dokumentasi 1"
-          style={{ ...imgStyle, width: '76mm', height: '57mm' }}
+          style={{ ...baseImgStyle, maxHeight: '52mm' }}
         />
       </div>
     );
   }
   if (fotos.length === 2) {
     return (
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: '1fr 1fr',
-          gap: '10px',
-          justifyItems: 'center',
-        }}
-      >
+      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
         {fotos.map((f, i) => (
-          <img
-            key={f.id}
-            src={f.dataUrl}
-            alt={`Dokumentasi ${i + 1}`}
-            style={{ ...imgStyle, width: '100%', maxWidth: '74mm', aspectRatio: '4 / 3' }}
-          />
+          <div key={f.id} style={frameStyle}>
+            <img
+              src={f.dataUrl}
+              alt={`Dokumentasi ${i + 1}`}
+              style={{ ...baseImgStyle, maxHeight: '46mm' }}
+            />
+          </div>
         ))}
       </div>
     );
@@ -493,32 +495,27 @@ function PhotoGridPreview({ fotos }: { fotos: PhotoItem[] }) {
     return (
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '8px' }}>
         {fotos.map((f, i) => (
-          <img
-            key={f.id}
-            src={f.dataUrl}
-            alt={`Dokumentasi ${i + 1}`}
-            style={{ ...imgStyle, width: '100%', aspectRatio: '4 / 3' }}
-          />
+          <div key={f.id} style={frameStyle}>
+            <img
+              src={f.dataUrl}
+              alt={`Dokumentasi ${i + 1}`}
+              style={{ ...baseImgStyle, maxHeight: '42mm' }}
+            />
+          </div>
         ))}
       </div>
     );
   }
   return (
-    <div
-      style={{
-        display: 'grid',
-        gridTemplateColumns: '1fr 1fr',
-        gap: '10px',
-        justifyItems: 'center',
-      }}
-    >
+    <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
       {fotos.slice(0, 4).map((f, i) => (
-        <img
-          key={f.id}
-          src={f.dataUrl}
-          alt={`Dokumentasi ${i + 1}`}
-          style={{ ...imgStyle, width: '100%', maxWidth: '70mm', aspectRatio: '4 / 3' }}
-        />
+        <div key={f.id} style={frameStyle}>
+          <img
+            src={f.dataUrl}
+            alt={`Dokumentasi ${i + 1}`}
+            style={{ ...baseImgStyle, maxHeight: '42mm' }}
+          />
+        </div>
       ))}
     </div>
   );

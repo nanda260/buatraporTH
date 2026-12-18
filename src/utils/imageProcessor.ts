@@ -1,40 +1,30 @@
 import type { PhotoItem } from '../types/rapor';
 
-const TARGET_WIDTH = 800;
-const TARGET_HEIGHT = 600; // 4:3 landscape ratio for uniform clean grid
-const JPEG_QUALITY = 0.82;
+const MAX_DIMENSION = 1000;
+const JPEG_QUALITY = 0.84;
 
+/**
+ * Resize and compress a student photo while preserving its natural orientation
+ * (portrait stays portrait, landscape stays landscape) so faces/bodies are never cropped.
+ */
 export async function processStudentPhoto(file: File): Promise<PhotoItem> {
   const bitmap = await loadImageSource(file);
 
   const srcW = bitmap.width;
   const srcH = bitmap.height;
-  const targetRatio = TARGET_WIDTH / TARGET_HEIGHT;
-  const srcRatio = srcW / srcH;
-
-  let cropW = srcW;
-  let cropH = srcH;
-  let cropX = 0;
-  let cropY = 0;
-
-  if (srcRatio > targetRatio) {
-    cropW = srcH * targetRatio;
-    cropX = (srcW - cropW) / 2;
-  } else {
-    cropH = srcW / targetRatio;
-    // Slight upward bias (35%) so children's faces/heads are rarely clipped on portrait photos
-    cropY = (srcH - cropH) * 0.35;
-  }
+  const scale = Math.min(1, MAX_DIMENSION / Math.max(srcW, srcH));
+  const targetW = Math.max(1, Math.round(srcW * scale));
+  const targetH = Math.max(1, Math.round(srcH * scale));
 
   const canvas = document.createElement('canvas');
-  canvas.width = TARGET_WIDTH;
-  canvas.height = TARGET_HEIGHT;
+  canvas.width = targetW;
+  canvas.height = targetH;
   const ctx = canvas.getContext('2d');
   if (!ctx) throw new Error('Canvas 2D context tidak tersedia.');
 
   ctx.fillStyle = '#FFFFFF';
-  ctx.fillRect(0, 0, TARGET_WIDTH, TARGET_HEIGHT);
-  ctx.drawImage(bitmap.source, cropX, cropY, cropW, cropH, 0, 0, TARGET_WIDTH, TARGET_HEIGHT);
+  ctx.fillRect(0, 0, targetW, targetH);
+  ctx.drawImage(bitmap.source, 0, 0, srcW, srcH, 0, 0, targetW, targetH);
 
   if (bitmap.cleanup) bitmap.cleanup();
 
@@ -42,8 +32,8 @@ export async function processStudentPhoto(file: File): Promise<PhotoItem> {
   return {
     id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
     dataUrl,
-    width: TARGET_WIDTH,
-    height: TARGET_HEIGHT,
+    width: targetW,
+    height: targetH,
   };
 }
 

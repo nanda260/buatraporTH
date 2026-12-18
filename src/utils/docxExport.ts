@@ -428,18 +428,21 @@ function replaceCellWithPhotos(
     return;
   }
 
-  // Sizing in inches for 4:3 photos to fit comfortably inside A4 table width (~6.2 in inner)
-  let widthIn = 2.55;
-  if (photos.length === 1) widthIn = 3.0;
-  else if (photos.length === 2) widthIn = 2.8;
-  else if (photos.length === 3) widthIn = 1.92;
-  else widthIn = 2.55; // 2x2 grid
+  // Bounding box (inches) per photo count; preserve each photo's natural aspect ratio (portrait or landscape)
+  let maxWIn = 2.65;
+  let maxHIn = 1.95;
+  if (photos.length === 1) {
+    maxWIn = 3.6;
+    maxHIn = 2.55;
+  } else if (photos.length === 2) {
+    maxWIn = 2.8;
+    maxHIn = 2.1;
+  } else if (photos.length === 3) {
+    maxWIn = 1.9;
+    maxHIn = 1.85;
+  }
 
-  const heightIn = widthIn * 0.75;
-  const cx = Math.round(widthIn * EMU_PER_INCH);
-  const cy = Math.round(heightIn * EMU_PER_INCH);
-
-  photos.forEach((_, idx) => {
+  photos.forEach((photo, idx) => {
     // Line break after 2nd photo when there are 4 photos (2x2 grid)
     if (photos.length === 4 && idx === 2) {
       const brRun = docXml.createElementNS(W_NS, 'w:r');
@@ -455,6 +458,14 @@ function replaceCellWithPhotos(
       spRun.appendChild(spT);
       p.appendChild(spRun);
     }
+
+    const srcW = photo.width || 4;
+    const srcH = photo.height || 3;
+    const fitScale = Math.min(maxWIn / srcW, maxHIn / srcH);
+    const wIn = srcW * fitScale;
+    const hIn = srcH * fitScale;
+    const cx = Math.round(wIn * EMU_PER_INCH);
+    const cy = Math.round(hIn * EMU_PER_INCH);
 
     const r = docXml.createElementNS(W_NS, 'w:r');
     const drawing = createInlineDrawing(docXml, rIds[idx], cx, cy, getNextId(), `Foto ${idx + 1}`);

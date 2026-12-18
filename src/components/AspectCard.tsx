@@ -201,7 +201,7 @@ export function AspectCard({
               Foto dokumentasi ({fotos.length} dari 4)
             </span>
             <span className="text-[11px] text-[#475569]">
-              Otomatis dipotong 4:3 dan dikompresi
+              Proporsi asli terjaga dan dikompresi otomatis
             </span>
           </div>
 
@@ -223,7 +223,7 @@ export function AspectCard({
                 <img
                   src={photo.dataUrl}
                   alt={`Foto ${aspect.shortTitle} ${idx + 1}`}
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-contain"
                 />
                 <div className="absolute inset-x-0 bottom-0 flex items-center justify-between gap-1 bg-[#002060]/85 p-1.5 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:focus-within:opacity-100 transition-opacity">
                   <div className="flex items-center gap-1.5">
