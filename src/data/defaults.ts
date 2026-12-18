@@ -27,8 +27,8 @@ export const ASPECT_LIST: AspectMeta[] = [
   },
   {
     key: 'p5',
-    title: 'Projek Penguatan Profil Pelajar Pancasila (P5)',
-    shortTitle: 'Projek P5',
+    title: 'Kokurikuler',
+    shortTitle: 'Kokurikuler',
     headerBg: '#002060',
     headerText: '#FFFFFF',
   },
@@ -123,12 +123,16 @@ export const NARRATIVE_TEMPLATES: Record<AspectKey | 'refleksiGuru', NarrativeTe
   ],
   p5: [
     {
-      label: 'Projek Barang Bekas / Lingkungan (Lengkap)',
-      text: 'Alhamdulillah Ananda {nama} pada kegiatan Projek Penguatan Profil Pelajar Pancasila (P5) ikut berpartisipasi aktif memanfaatkan barang bekas (seperti kardus, kertas, gelas plastik, dan botol bekas) untuk membuat karya permainan sederhana dan ecobrick bersama teman-teman. Melalui projek ini, Ananda {nama} belajar bergotong royong, bernalar kritis, peduli terhadap lingkungan sekitar, serta bekerja sama dalam kelompok. Ananda {nama} juga mengikuti kegiatan mengenal alam dan menanam biji kacang hijau sehingga tumbuh rasa syukur dan kepedulian terhadap lingkungan sekitar.',
+      label: 'Tema Tanaman / Outing Class (Contoh Isian)',
+      text: 'Diskripsi Kegiatan\nPada tema tanaman anak-anak Tk Tunas Harapan melakukan kegiatan menanam cabe di acara outingclass.Anak- anak diajak untuk mengenal macam - macam tanaman,perawatan tanaman,menyiram tanaman,melalui kegiatan ini anak belajar,bahwa tanaman membutuhkan air,cahaya matahari,dan perawatan agar tumbuh dengan baik,anak juga diajarkan untuk mencintai lingkungan dan memanfaatkan hasil tanaman untuk kebutuhan sehari-hari.',
     },
     {
-      label: 'Projek Gotong Royong & Kreativitas (Ringkas)',
-      text: 'Alhamdulillah Ananda {nama} sangat antusias mengikuti Projek Penguatan Profil Pelajar Pancasila (P5) di sekolah. Ananda {nama} mampu bekerja sama dengan teman satu kelompok, berbagi tugas dengan tertib, dan menghasilkan karya kreatif dari bahan sederhana di sekitar. Kegiatan ini menumbuhkan karakter gotong royong, kreatif, dan peduli lingkungan pada diri Ananda {nama}.',
+      label: 'Kokurikuler Barang Bekas / Lingkungan',
+      text: 'Alhamdulillah Ananda {nama} pada kegiatan Kokurikuler ikut berpartisipasi aktif memanfaatkan barang bekas (seperti kardus, kertas, gelas plastik, dan botol bekas) untuk membuat karya permainan sederhana dan ecobrick bersama teman-teman. Melalui kegiatan ini, Ananda {nama} belajar bergotong royong, bernalar kritis, peduli terhadap lingkungan sekitar, serta bekerja sama dalam kelompok.',
+    },
+    {
+      label: 'Kokurikuler Gotong Royong & Kreativitas (Ringkas)',
+      text: 'Alhamdulillah Ananda {nama} sangat antusias mengikuti kegiatan Kokurikuler di sekolah. Ananda {nama} mampu bekerja sama dengan teman satu kelompok, berbagi tugas dengan tertib, dan menghasilkan karya kreatif dari bahan sederhana di sekitar. Kegiatan ini menumbuhkan karakter gotong royong, kreatif, dan peduli lingkungan pada diri Ananda {nama}.',
     },
   ],
   refleksiGuru: [

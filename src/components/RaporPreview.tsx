@@ -128,7 +128,7 @@ export const RaporPreview = forwardRef<HTMLDivElement, Props>(function RaporPrev
         </div>
       </article>
 
-      {/* HALAMAN 2: Literasi & STEAM + P5 */}
+      {/* HALAMAN 2: Literasi & STEAM + Kokurikuler */}
       <article
         id="preview-page-2"
         className="rapor-sheet scroll-mt-4"

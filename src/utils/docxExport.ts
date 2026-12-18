@@ -196,6 +196,9 @@ export async function exportRaporDocx(settings: SchoolSettings, draft: StudentDr
       }
     }
 
+    // Update P5 header row title to "Kokurikuler"
+    setCellText(getCell(rows[11], 0), 'Kokurikuler');
+
     for (const item of aspectRowMap) {
       ensureRowCantSplit(docXml, rows[item.headerRow]);
       ensureRowCantSplit(docXml, rows[item.narasiRow]);
