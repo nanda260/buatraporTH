@@ -75,11 +75,11 @@ export const RaporPreview = forwardRef<HTMLDivElement, Props>(function RaporPrev
               style={{
                 backgroundColor: '#D5DCE4',
                 borderBottom: `1px solid ${BORDER_COLOR}`,
-                padding: '7px 10px 9px 10px',
+                padding: '7px 10px',
                 textAlign: 'center',
                 fontWeight: 700,
                 fontSize: '12.5pt',
-                lineHeight: 1.2,
+                lineHeight: 1.25,
               }}
             >
               Laporan Perkembangan Anak Didik
@@ -170,11 +170,11 @@ export const RaporPreview = forwardRef<HTMLDivElement, Props>(function RaporPrev
             />
             <div
               style={{
-                padding: '10px 14px 14px 14px',
+                padding: '10px 14px',
                 minHeight: '28mm',
                 textAlign: 'justify',
                 textIndent: draft.refleksiGuru ? '10mm' : undefined,
-                lineHeight: 1.5,
+                lineHeight: 1.48,
                 whiteSpace: 'pre-line',
                 borderBottom: `1px solid ${BORDER_COLOR}`,
               }}
@@ -225,7 +225,7 @@ export const RaporPreview = forwardRef<HTMLDivElement, Props>(function RaporPrev
                 style={{
                   backgroundColor: '#FF99FF',
                   borderRight: `1px solid ${BORDER_COLOR}`,
-                  padding: '6px 8px 8px 8px',
+                  padding: '7px 8px',
                 }}
               >
                 Sakit
@@ -234,12 +234,12 @@ export const RaporPreview = forwardRef<HTMLDivElement, Props>(function RaporPrev
                 style={{
                   backgroundColor: '#BDD6EE',
                   borderRight: `1px solid ${BORDER_COLOR}`,
-                  padding: '6px 8px 8px 8px',
+                  padding: '7px 8px',
                 }}
               >
                 Izin
               </div>
-              <div style={{ backgroundColor: '#FFD966', padding: '6px 8px 8px 8px' }}>
+              <div style={{ backgroundColor: '#FFD966', padding: '7px 8px' }}>
                 Tanpa Keterangan
               </div>
             </div>
@@ -254,7 +254,7 @@ export const RaporPreview = forwardRef<HTMLDivElement, Props>(function RaporPrev
               <div
                 style={{
                   borderRight: `1px solid ${BORDER_COLOR}`,
-                  padding: '7px 8px 9px 8px',
+                  padding: '8px',
                 }}
               >
                 {draft.sakit || '-'}
@@ -262,12 +262,12 @@ export const RaporPreview = forwardRef<HTMLDivElement, Props>(function RaporPrev
               <div
                 style={{
                   borderRight: `1px solid ${BORDER_COLOR}`,
-                  padding: '7px 8px 9px 8px',
+                  padding: '8px',
                 }}
               >
                 {draft.izin || '-'}
               </div>
-              <div style={{ padding: '7px 8px 9px 8px' }}>{draft.tanpaKeterangan || '-'}</div>
+              <div style={{ padding: '8px' }}>{draft.tanpaKeterangan || '-'}</div>
             </div>
           </div>
 
@@ -328,7 +328,7 @@ function IdentityRow({
   rightValue: string;
   isLast?: boolean;
 }) {
-  const cellPad = { padding: '5px 8px 7px 8px', lineHeight: 1.3 };
+  const cellPad = { padding: '6px 8px', lineHeight: 1.3 };
   return (
     <div
       style={{
@@ -426,7 +426,7 @@ function AspectPreviewBlock({
       />
       <div
         style={{
-          padding: '8px 14px 12px 14px',
+          padding: '10px 14px',
           textAlign: 'justify',
           textIndent: narasi ? '9mm' : undefined,
           lineHeight: 1.42,

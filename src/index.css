@@ -28,6 +28,13 @@
   }
 }
 
+/* Fix html2canvas FontMetrics baseline shift caused by Tailwind v4 preflight (img { display: block }) */
+body > div > img[width="1"][height="1"] {
+  display: inline !important;
+  height: 1px !important;
+  max-width: none !important;
+}
+
 /* Signature double-rule motif matching the blue report theme */
 .editorial-rule {
   border-bottom: 3px double #B4C6E7;
