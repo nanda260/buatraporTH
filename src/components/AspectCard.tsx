@@ -145,30 +145,37 @@ export function AspectCard({
           </button>
 
           {showTemplates && (
-            <div className="absolute right-0 mt-1.5 w-[min(20rem,calc(100vw-2rem))] rounded-lg border border-[#B4C6E7] bg-white p-2 text-[#132238] shadow-xl z-30">
-              <p className="border-b border-[#E4ECF7] px-2.5 py-1.5 text-xs text-[#475569]">
-                Otomatis mengisi nama{' '}
-                <strong className="font-semibold text-[#002060]">
-                  {namaPanggilan.trim() || 'Ananda'}
-                </strong>
-                :
-              </p>
-              <div className="mt-1 space-y-1">
-                {templates.map((tpl) => (
-                  <button
-                    key={tpl.label}
-                    type="button"
-                    onClick={() => applyTemplate(tpl.text)}
-                    className="w-full min-h-[44px] rounded-md px-2.5 py-2 text-left text-xs hover:bg-[#F0F5FC] active:bg-[#DCE8F8] transition-colors"
-                  >
-                    <div className="font-bold text-[#002060]">{tpl.label}</div>
-                    <div className="mt-0.5 line-clamp-2 text-[11px] leading-relaxed text-[#475569]">
-                      {tpl.text.replace(/\{nama\}/g, namaPanggilan.trim() || 'Ananda')}
-                    </div>
-                  </button>
-                ))}
+            <>
+              <div
+                className="fixed inset-0 z-30 bg-[#0B1936]/30 sm:hidden"
+                onClick={() => setShowTemplates(false)}
+                aria-hidden="true"
+              />
+              <div className="fixed inset-x-3 bottom-[calc(4.75rem+env(safe-area-inset-bottom))] max-h-[65dvh] overflow-y-auto z-40 sm:absolute sm:inset-x-auto sm:bottom-auto sm:right-0 sm:mt-1.5 sm:w-80 sm:max-h-[70vh] rounded-lg border border-[#B4C6E7] bg-white p-2 text-[#132238] shadow-xl">
+                <p className="border-b border-[#E4ECF7] px-2.5 py-1.5 text-xs text-[#475569]">
+                  Otomatis mengisi nama{' '}
+                  <strong className="font-semibold text-[#002060]">
+                    {namaPanggilan.trim() || 'Ananda'}
+                  </strong>
+                  :
+                </p>
+                <div className="mt-1 space-y-1">
+                  {templates.map((tpl) => (
+                    <button
+                      key={tpl.label}
+                      type="button"
+                      onClick={() => applyTemplate(tpl.text)}
+                      className="w-full min-h-[44px] rounded-md px-2.5 py-2 text-left text-xs hover:bg-[#F0F5FC] active:bg-[#DCE8F8] transition-colors"
+                    >
+                      <div className="font-bold text-[#002060]">{tpl.label}</div>
+                      <div className="mt-0.5 line-clamp-2 text-[11px] leading-relaxed text-[#475569]">
+                        {tpl.text.replace(/\{nama\}/g, namaPanggilan.trim() || 'Ananda')}
+                      </div>
+                    </button>
+                  ))}
+                </div>
               </div>
-            </div>
+            </>
           )}
         </div>
       </div>
